@@ -1,0 +1,10 @@
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDm4A0AayOFg_G8DB6Bag7WY8xbQHuKYMk",
+  authDomain: "smart-construction-69385.firebaseapp.com",
+  projectId: "smart-construction-69385",
+  storageBucket: "smart-construction-69385.firebasestorage.app",
+  messagingSenderId: "865878775524",
+  appId: "1:865878775524:web:4cc6453f19f9c2e3b8fef1",
+  measurementId: "G-ESHFFX1C36"
+};
