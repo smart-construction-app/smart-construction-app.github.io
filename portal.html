@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>متابعة الفيلا — SMART Construction</title>
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f4;color:#1c1917;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7}
+header{background:#111;color:#fff;padding:18px 16px 22px;border-bottom:4px solid #facc15}header .b{font-weight:700;color:#facc15;font-size:13px;letter-spacing:.3px}header h1{margin:4px 0 0;font-size:21px}header .s{color:#d6d3d1;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px 14px 12px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}.card h2{margin:0 0 8px;font-size:17px}
+.big{display:flex;align-items:center;gap:14px}.ring{--v:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(#ca8a04 calc(var(--v)*1%),#e7e5e4 0);display:grid;place-items:center;flex:none}.ring b{background:#fff;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv div{background:#fafaf9;border-radius:10px;padding:8px 10px}.kv small{display:block;color:#78716c;font-size:12px}.kv b{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}th{color:#78716c;font-weight:600;font-size:12.5px;white-space:nowrap}td.n{white-space:nowrap;direction:ltr;text-align:right}
+.bar{height:7px;background:#e7e5e4;border-radius:5px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:#ca8a04}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12.5px;white-space:nowrap}.ok{background:#dcfce7;color:#166534}.amb{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.gr{background:#f5f5f4;color:#57534e}
+.item{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}.item .t{font-weight:600}.item td:first-child{min-width:140px}.item .m{color:#78716c;font-size:13px}
+.btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}.y{background:#111;color:#facc15}.r{background:#fff;color:#991b1b;border:1px solid #fca5a5}button:disabled{opacity:.5}
+textarea{width:100%;font:inherit;border:1px solid #d6d3d1;border-radius:10px;padding:8px;margin-top:6px;min-height:60px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.imgs img{width:100%;border-radius:10px;display:block}.imgs small{color:#78716c;font-size:12px}
+.mut{color:#78716c;font-size:13px}.msg{text-align:center;padding:40px 16px}.done{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:6px 10px;font-size:13.5px;margin-top:8px}
+footer{text-align:center;color:#a8a29e;font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="b">SMART Construction</div><h1 id="hT">متابعة الفيلا</h1><div class="s" id="hS"></div></header>
+<main id="M"><div class="msg">جاري التحميل…</div></main>
+<footer id="F"></footer>
+<script>
+(function(){'use strict';
+const V='10.12.2',M=document.getElementById('M');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>(+v||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const day=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};
+const msg=h=>{M.innerHTML='<div class="msg">'+h+'</div>'};
+const tok=(location.hash.match(/[#&]t=([A-Za-z0-9_-]{24,64})/)||[])[1];
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)});
+async function cfg(){const t=await (await fetch('firebase-config.txt',{cache:'no-store'})).text(),o={};
+ for(const k of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']){const m=t.match(new RegExp(k+'\\s*:\\s*["\']([^"\']+)["\']'));if(m)o[k]=m[1]}if(!o.apiKey||!o.projectId)throw new Error('cfg');return o}
+const LS='smp_'+(tok||'');let mine={};try{mine=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const saveMine=()=>{try{localStorage.setItem(LS,JSON.stringify(mine))}catch(e){}};
+let fs,D;
+function render(){const P=D.pay||{},M2=P.M||[];document.getElementById('hT').textContent=D.villa||'متابعة الفيلا';document.getElementById('hS').textContent=[D.client,D.cn].filter(Boolean).join(' — ');document.title=(D.villa||'متابعة الفيلا')+' — SMART Construction';
+ document.getElementById('F').textContent=(D.cn||'')+' · آخر تحديث من الشركة '+day(D.at);
+ const done=(k,id)=>{const a=mine[k+':'+id];return a?`<div class="done">تم إرسال ردك (${a==='ok'?'موافقة':'رفض'}). الشركة تراجعه وتؤكده.</div>`:''};
+ const act=(k,id)=>mine[k+':'+id]?done(k,id):`<textarea placeholder="ملاحظة (اختياري)" data-n="${k}:${esc(id)}" maxlength="480"></textarea><div class="btns"><button class="y" data-k="${k}" data-r="${esc(id)}" data-a="ok">موافق</button><button class="r" data-k="${k}" data-r="${esc(id)}" data-a="rej">غير موافق</button></div>`;
+ const co=(D.co||[]),mt=(D.mat||[]),sel=(D.sel||[]),img=(D.img||[]).filter(i=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(i.u||''));
+ M.innerHTML=`<section class="card"><div class="big"><div class="ring" style="--v:${Math.max(0,Math.min(100,+D.prog||0))}"><b>${esc(+D.prog||0)}%</b></div><div><b>نسبة الإنجاز</b><div class="mut">${D.start?'بداية العمل '+day(D.start):''}${D.end?'<br>التسليم المتوقع '+day(D.end):''}</div></div></div></section>
+ ${(co.length||mt.length||sel.length)?`<section class="card"><h2>مطلوب منكم</h2>
+  ${co.map(c=>`<div class="item"><div class="t">أمر تغيير ${esc(c.no)}: ${esc(c.t)}</div><div class="m">المبلغ ${(+c.a)<0?'(خصم) ':''}${num(Math.abs(+c.a))} د.ك${c.days?` · مدة إضافية ${esc(c.days)} يوم`:''}${c.d?' · بتاريخ '+day(c.d):''}</div>${act('co',c.id)}</div>`).join('')}
+  ${mt.map(m=>`<div class="item"><div class="t">اعتماد مادة ${esc(m.no)}: ${esc(m.item)}</div><div class="m">${esc(m.cat)}${m.brand?' · '+esc(m.brand):''}${m.need?' · نحتاج القرار قبل '+day(m.need):''}</div>${act('sel',m.id)}</div>`).join('')}
+  ${sel.length?`<div class="item"><div class="t">اختيارات نحتاجها منكم قريباً</div><table><tbody>${sel.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${s.late?'مطلوب الآن':'قبل '+day(s.dl)}</td><td>${s.late?'<span class="pill bad">تأخر عن موعده '+day(s.dl)+'</span>':''}</td></tr>`).join('')}</tbody></table><div class="m">تواصلوا مع الشركة لعرض العينات واختيار المناسب.</div></div>`:''}</section>`:''}
+ <section class="card"><h2>الدفعات</h2><div class="kv"><div><small>قيمة العقد</small><b>${num(P.C)} د.ك</b></div><div><small>المدفوع</small><b>${num(P.col)} د.ك</b></div>${(+P.due)>0?`<div style="grid-column:1/-1;background:#fef3c7"><small>المستحق الآن</small><b>${num(P.due)} د.ك</b></div>`:''}</div>
+  ${M2.length?`<table style="margin-top:8px"><thead><tr><th>الدفعة</th><th>عند إنجاز</th><th>المبلغ</th><th></th></tr></thead><tbody>${M2.map(m=>`<tr><td>${esc(m.n)}</td><td class="n">${esc(m.at)}%</td><td class="n">${num(m.amt)}</td><td><span class="pill ${m.st==='مدفوعة'?'ok':m.st==='مستحقة'?'amb':'gr'}">${esc(m.st)}</span></td></tr>`).join('')}</tbody></table>`:''}</section>
+ <section class="card"><h2>مراحل العمل</h2><table><thead><tr><th>المرحلة</th><th>من — إلى</th><th>الإنجاز</th></tr></thead><tbody>${(D.ph||[]).map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${day(r.s)} — ${day(r.e)}</td><td><div class="bar"><i style="width:${Math.max(0,Math.min(100,+r.pr||0))}%"></i></div><small>${esc(+r.pr||0)}%</small></td></tr>`).join('')}</tbody></table></section>
+ ${(D.wk||[]).length?`<section class="card"><h2>آخر الأعمال في الموقع</h2>${D.wk.map(w=>`<div class="item"><div class="m">${day(w.d)}</div><div style="white-space:pre-line">${esc(w.t)}</div></div>`).join('')}</section>`:''}
+ ${img.length?`<section class="card"><h2>آخر الصور</h2><div class="imgs">${img.map(i=>`<div><img alt="" src="${i.u}"><small>${day(i.d)}</small></div>`).join('')}</div></section>`:''}`}
+M.addEventListener('click',async e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,r=b.dataset.r,a=b.dataset.a;
+ if(!confirm(a==='ok'?'تأكيد الموافقة؟':'تأكيد عدم الموافقة؟'))return;const ta=M.querySelector(`textarea[data-n="${k}:${CSS.escape(r)}"]`),note=(ta&&ta.value||'').trim().slice(0,480);
+ b.closest('.btns').querySelectorAll('button').forEach(x=>x.disabled=true);
+ try{await fs.collection('portalActs').add({tok,kind:k,ref:r,ans:a,note,at:new Date().toISOString()});mine[k+':'+r]=a;saveMine();render()}
+ catch(x){b.closest('.btns').querySelectorAll('button').forEach(z=>z.disabled=false);alert('تعذّر الإرسال، تأكد من الإنترنت وحاول مرة ثانية.')}});
+(async()=>{if(!tok)return msg('الرابط غير مكتمل. افتحوا الرابط كما وصلكم من الشركة.');
+ try{const c=await cfg();if(!window.firebase){await load(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);await load(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`)}
+  firebase.initializeApp(c);fs=firebase.firestore();const s=await fs.collection('portal').doc(tok).get();
+  if(!s.exists)return msg('هذا الرابط غير مفعّل أو انتهى. تواصلوا مع الشركة للحصول على الرابط الجديد.');D=s.data()||{};render()}
+ catch(e){msg('تعذّر فتح الصفحة. تأكدوا من الإنترنت ثم <a href="">أعيدوا المحاولة</a>.')}})();
+})();
+</script>
+</body>
+</html>
